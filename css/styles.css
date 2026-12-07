@@ -1,0 +1,104 @@
+/* IC Logic Studio - classic EDA-tool look (flat gray chrome, black canvases). */
+
+:root {
+  color-scheme: light;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+
+  /* window chrome */
+  --chrome: #d4d0c8;
+  --title: #0a246a;
+  --bevel-light: #fff;
+  --bevel-dark: #404040;
+  --bevel-mid: #808080;
+
+  /* canvases (also read from JS, see src/render/theme.js) */
+  --pcb: #000;
+  --grid: #2e2e2e;
+  --panel: #0b0b0b;
+  --fg: #e6e6e6;
+  --mut: #8c8c8c;
+  --line: #c8c8c8;
+  --acc: #ffe000;
+  --c0: #4da3ff;  /* logic 0 */
+  --c1: #19e04a;  /* logic 1 */
+  --cx: #ff4040;  /* unknown */
+}
+
+html, body {
+  margin: 0;
+  background: var(--chrome);
+  color: #000;
+  font: 12px Tahoma, Verdana, Arial, sans-serif;
+}
+
+main {
+  max-width: 1000px;
+  margin: 8px auto;
+  background: var(--chrome);
+  border: 2px solid;
+  border-color: var(--bevel-light) var(--bevel-dark) var(--bevel-dark) var(--bevel-light);
+  box-shadow: 1px 1px 0 var(--bevel-mid);
+}
+
+.title {
+  margin: 0;
+  padding: 4px 8px;
+  background: var(--title);
+  color: #fff;
+  font-size: 12px;
+  font-weight: bold;
+}
+.title-credit { float: right; font-weight: normal; }
+
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  align-items: center;
+  margin: 0;
+  padding: 5px 6px;
+  border-bottom: 1px solid var(--bevel-mid);
+  box-shadow: 0 1px 0 var(--bevel-light);
+}
+
+button, select {
+  padding: 3px 9px;
+  border: 2px solid;
+  border-color: var(--bevel-light) var(--bevel-dark) var(--bevel-dark) var(--bevel-light);
+  border-radius: 0;
+  background: var(--chrome);
+  color: #000;
+  font: 12px Tahoma, Verdana, Arial, sans-serif;
+  cursor: pointer;
+}
+button:active { border-color: var(--bevel-dark) var(--bevel-light) var(--bevel-light) var(--bevel-dark); }
+button:focus-visible, select:focus-visible, input:focus-visible {
+  outline: 2px solid var(--title);
+  outline-offset: 1px;
+}
+button.p { font-weight: bold; }
+.pal button { font-family: Consolas, monospace; direction: ltr; }
+
+label { display: flex; gap: 6px; align-items: center; font-size: 13px; }
+
+.box {
+  margin: 6px;
+  overflow: hidden;
+  background: #000;
+  border: 2px solid;
+  border-color: var(--bevel-mid) var(--bevel-light) var(--bevel-light) var(--bevel-mid);
+}
+.box + .box { margin-top: 10px; }
+canvas { display: block; touch-action: none; }
+
+.hint { margin: 6px 8px; font-size: 12px; }
+
+#status {
+  margin: 0;
+  padding: 3px 8px;
+  border-top: 1px solid var(--bevel-mid);
+  box-shadow: 0 -1px 0 var(--bevel-light);
+  font: 12px Consolas, monospace;
+}

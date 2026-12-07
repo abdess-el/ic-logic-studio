@@ -1,0 +1,14 @@
+{
+  "name": "ic-logic-studio",
+  "version": "0.2.0",
+  "description": "Browser-based digital logic editor and event-driven simulator. No dependencies, no build step.",
+  "type": "module",
+  "private": true,
+  "author": "EL OMARY ABDESSAMAD",
+  "license": "MIT",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "test": "node --test"
+  }
+}

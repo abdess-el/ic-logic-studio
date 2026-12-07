@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>IC Logic Studio</title>
+  <meta name="description" content="Digital logic editor and event-driven simulator with live waveforms. Runs entirely in the browser.">
+  <meta name="author" content="EL OMARY ABDESSAMAD">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230a246a'/%3E%3Cpath d='M2 5h5v6H2zM9 8h5' stroke='%23ffe000' fill='none'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <main>
+    <h1 class="title">IC Logic Studio - [schematic1.sch]<span class="title-credit">by EL OMARY ABDESSAMAD</span></h1>
+
+    <div class="bar pal" id="palette" role="toolbar" aria-label="Cell palette"></div>
+    <div class="bar" role="toolbar" aria-label="Simulation controls">
+      <button class="p" id="btn-run" type="button">Pause</button>
+      <button id="btn-reset" type="button">Reset</button>
+      <label>Speed <input type="range" id="speed" min="1" max="40" value="8"></label>
+      <select id="examples" aria-label="Load example"><option value="">Load example...</option></select>
+      <button id="btn-delete" type="button">Delete selected</button>
+      <button id="btn-clear" type="button">Clear all</button>
+    </div>
+
+    <div class="box"><canvas id="schematic" aria-label="Schematic editor"></canvas></div>
+    <div class="box"><canvas id="waveform" aria-label="Waveform viewer"></canvas></div>
+
+    <p class="hint">Drag from an output pin (right side of a cell) to an input pin to route a wire. Click a connected input pin to remove its wire. Click an IN switch to toggle it. Drag cells to move them; Delete removes the selection. Logic levels: blue = 0, green = 1, red = X (unknown). DFF outputs start at 0.</p>
+    <div id="status" role="status"></div>
+  </main>
+
+  <noscript>IC Logic Studio needs JavaScript.</noscript>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
