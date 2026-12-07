@@ -53,6 +53,10 @@ the layers above it. See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ## Tests
 
+https://abdess-el.github.io/ic-logic-studio/
+
+or
+
 ```bash
 npm test
 ```
